@@ -1,0 +1,821 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept: Google Portfolio — Irfan Ahemed S K</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gp: {
+              bg: '#131314',
+              surface: '#1E1F20',
+              border: '#2D2F31',
+              text: '#E3E3E3',
+              muted: '#C4C7C5',
+              subtle: '#9AA0A6',
+              blue: '#8AB4F8',
+              green: '#81C995',
+              yellow: '#FDD663',
+              red: '#F28B82'
+            },
+            gl: {
+              bg: '#FFFFFF',
+              surface: '#F8F9FA',
+              border: '#DADCE0',
+              text: '#202124',
+              muted: '#5F6368',
+              blue: '#1A73E8',
+              green: '#137333',
+              yellow: '#B06000',
+              red: '#C5221F'
+            }
+          },
+          fontFamily: {
+            display: ['Outfit', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes spinSpectrum {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes spectrumFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0.92; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes dotWave {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      40% { transform: translateY(-3px) scale(1.18); }
+    }
+
+    body {
+      background-color: #131314;
+      color: #E3E3E3;
+    }
+
+    /* Animated 4-dot Google mark */
+    .g-dot {
+      animation: dotWave 2.6s ease-in-out infinite;
+    }
+    .g-dot-1 { animation-delay: 0s; }
+    .g-dot-2 { animation-delay: 0.15s; }
+    .g-dot-3 { animation-delay: 0.3s; }
+    .g-dot-4 { animation-delay: 0.45s; }
+
+    /* Animated 4-color Google ring around larger circular portrait */
+    .google-ring {
+      position: relative;
+      border-radius: 9999px;
+      padding: 4px;
+      animation: floatGentle 6s ease-in-out infinite;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .google-ring:hover {
+      transform: scale(1.03);
+    }
+
+    .google-ring::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      padding: 3px;
+      background: conic-gradient(
+        from 0deg,
+        #4285F4 0deg 90deg,
+        #34A853 90deg 180deg,
+        #FBBC04 180deg 270deg,
+        #EA4335 270deg 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinSpectrum 8s linear infinite;
+      pointer-events: none;
+    }
+
+    .google-ring:hover::before {
+      animation-duration: 3s;
+    }
+
+    /* Animated Google spectrum hairline divider */
+    .spectrum-line {
+      height: 1.5px;
+      width: 100%;
+      background: linear-gradient(90deg, #2D2F31 0%, #4285F4 25%, #34A853 50%, #FBBC04 75%, #EA4335 90%, #2D2F31 100%);
+      background-size: 200% 100%;
+      animation: spectrumFlow 7s ease-in-out infinite;
+    }
+
+    /* Animated outline pill */
+    .anim-pill {
+      position: relative;
+      border-radius: 9999px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .anim-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .anim-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      padding: 1px;
+      background: linear-gradient(90deg, #4285F4, #34A853, #FBBC04, #EA4335, #4285F4);
+      background-size: 250% 100%;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spectrumFlow 6s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Staggered hero entrance */
+    .hero-enter-1 { animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .hero-enter-2 { animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+    .hero-enter-3 { animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+    .hero-enter-4 { animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+
+    /* Interactive skill chip hover lift */
+    .skill-chip {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .skill-chip:hover {
+      transform: translateY(-2px);
+      background-color: #FFFFFF;
+    }
+
+    /* Subtle animated left accent bar on list rows */
+    .row-anim {
+      position: relative;
+      transition: padding-left 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .row-anim::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16%;
+      bottom: 16%;
+      width: 2.5px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #4285F4, #34A853);
+      transform: scaleY(0);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .row-anim:hover {
+      padding-left: 14px;
+    }
+
+    .row-anim:hover::before {
+      transform: scaleY(1);
+    }
+
+    .fade-in {
+      animation: fadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Top 4-color Google scroll progress bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      z-index: 50;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #4285F4 0%, #34A853 33%, #FBBC04 66%, #EA4335 100%);
+      pointer-events: none;
+      transition: transform 0.08s linear;
+    }
+
+    /* Animated nav link underline */
+    .nav-link {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      border-radius: 9999px;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-link.is-active {
+      color: #E3E3E3;
+    }
+
+    /* Blinking cursor for rotating focus tagline */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      margin-left: 3px;
+      vertical-align: -0.15em;
+      background-color: #8AB4F8;
+      animation: blinkCursor 1s steps(1, end) infinite;
+    }
+
+    /* Staggered step reveal for toggled project details */
+    @keyframes stepPop {
+      from { opacity: 0.85; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-reveal > div {
+      animation: stepPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .step-reveal > div:nth-child(1) { animation-delay: 0.02s; }
+    .step-reveal > div:nth-child(2) { animation-delay: 0.09s; }
+    .step-reveal > div:nth-child(3) { animation-delay: 0.16s; }
+    .step-reveal > div:nth-child(4) { animation-delay: 0.23s; }
+
+    /* Gentle scroll-reveal for lower sections (safe opacity floor for captures) */
+    .reveal-section {
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-pending {
+      opacity: 1;
+      transform: translateY(12px);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .cursor-blink {
+        animation: none !important;
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gp-blue selection:text-gp-bg">
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div class="min-h-screen flex flex-col">
+    <!-- Google-Style Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-gp-bg/95 backdrop-blur-md border-b border-gp-border">
+      <div class="w-full px-6 sm:px-10 lg:px-14 h-16 flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-2.5 min-w-0 shrink-0">
+          <span class="flex items-center gap-1" aria-hidden="true">
+            <span class="g-dot g-dot-1 w-2 h-2 rounded-full bg-gp-blue"></span>
+            <span class="g-dot g-dot-2 w-2 h-2 rounded-full bg-gp-red"></span>
+            <span class="g-dot g-dot-3 w-2 h-2 rounded-full bg-gp-yellow"></span>
+            <span class="g-dot g-dot-4 w-2 h-2 rounded-full bg-gp-green"></span>
+          </span>
+          <span class="sm:hidden font-display text-base font-medium text-gp-text">IA</span>
+          <span class="hidden sm:inline font-display text-lg font-medium text-gp-text">Irfan Ahemed S K</span>
+        </a>
+
+        <nav aria-label="Portfolio sections" class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium shrink-0">
+          <a href="#about" data-section="about" class="nav-link text-gp-muted hover:text-gp-blue transition-colors">About</a>
+          <a href="#skills" data-section="skills" class="nav-link text-gp-muted hover:text-gp-green transition-colors">Skills</a>
+          <a href="#projects" data-section="projects" class="nav-link text-gp-muted hover:text-gp-yellow transition-colors">Projects</a>
+          <a href="#education" data-section="education" class="nav-link hidden sm:inline text-gp-muted hover:text-gp-blue transition-colors">Education</a>
+          <a href="#certifications" data-section="certifications" class="nav-link hidden md:inline text-gp-muted hover:text-gp-red transition-colors">Certifications</a>
+          <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-gp-blue text-gp-bg text-xs font-medium hover:opacity-90 transition-opacity shrink-0">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 w-full">
+      <!-- UPPER DARK HALF: Hero & About Me -->
+      <div class="bg-gp-bg text-gp-text">
+        <div class="w-full px-6 sm:px-10 lg:px-14 pt-10 sm:pt-14 pb-14">
+          <!-- Personal Showcase Hero (Text Left, Portrait Right) -->
+          <section class="flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-8 md:gap-12 pb-12">
+            <div class="flex-1 min-w-0">
+              <p class="hero-enter-1 font-mono text-xs uppercase tracking-widest text-gp-blue mb-2">
+                AI &amp; Data Science Developer · Chennai, India
+              </p>
+              <h1 class="hero-enter-2 font-display text-4xl sm:text-5xl font-semibold tracking-tight text-gp-text leading-tight">
+                Irfan Ahemed S K
+              </h1>
+              <div class="hero-enter-2 mt-2 font-mono text-xs sm:text-sm text-gp-green min-h-6 flex items-center">
+                <span class="text-gp-subtle mr-2">Focus:</span>
+                <span id="hero-focus">Computer Vision &amp; Clinical AI</span><span class="cursor-blink" aria-hidden="true"></span>
+              </div>
+              <p class="hero-enter-3 mt-3 text-base sm:text-lg text-gp-muted leading-relaxed max-w-3xl">
+                Final-year B.Tech AI &amp; Data Science student at Agni College of Technology (2027 Batch · CGPA 8.47) building clinical computer vision models and multi-agent RAG systems.
+              </p>
+
+              <div class="hero-enter-4 mt-6 flex flex-wrap items-center gap-3">
+                <a href="mailto:irfanahemed.sk@outlook.com" class="px-5 py-2.5 rounded-full bg-gp-blue text-gp-bg text-xs sm:text-sm font-medium hover:opacity-90 hover:-translate-y-0.5 transition-all">
+                  irfanahemed.sk@outlook.com
+                </a>
+                <a href="tel:+918148946766" class="anim-pill px-5 py-2.5 text-xs sm:text-sm font-medium text-gp-text hover:bg-gp-surface">
+                  +91 8148946766
+                </a>
+              </div>
+            </div>
+
+            <!-- Larger Circular Portrait on Right Side with object-top so head is fully visible -->
+            <div class="shrink-0 self-start md:self-center">
+              <div class="google-ring w-40 h-40 sm:w-48 sm:h-48">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9blOUxBToc9CnougkbQ44LXk9XNGRWhXmz_nNcr4X0uGyrFJIAJwJJj5YyBjwkGFgiCHtGHNA8c4EgNsLRwT3bcoFIZX0-uxi0cUY5G713ye4q-AaRQ5uLqJzPjY1xM6QYM9Aj7OVyArBvUHB-8Y3tqYUbg6tccGec7SqwU_9_4YTAPHEJxKwqay3oIedx5af4Sv0e3QaKD85n0q0NqI1rPu9PSetgwcLmNe7waoIwfAbn4yTjGAnLE8N" alt="Portrait of Irfan Ahemed S K" class="w-full h-full object-cover object-top rounded-full bg-gp-surface" data-stitch-original-src="67f1f8d7971bb52a===../../uploads/chatgpt-image-aug-22-2026-05_28_49-pm-5449e4.png">
+              </div>
+            </div>
+          </section>
+
+          <div class="spectrum-line mb-12" aria-hidden="true"></div>
+
+          <!-- 01. About Me -->
+          <section id="about" class="scroll-mt-20">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-display text-2xl font-medium text-gp-text">About Me</h2>
+              <span class="font-mono text-xs text-gp-blue">01 / PROFILE</span>
+            </div>
+            <p class="text-sm sm:text-base text-gp-muted leading-relaxed max-w-4xl">
+              I design and engineer practical AI applications from dataset preprocessing and model benchmarking to local multi-agent orchestration. My work focuses on high-accuracy medical image classification with TensorFlow and OpenCV, as well as privacy-preserving retrieval-augmented generation using LangGraph, ChromaDB, and Ollama.
+            </p>
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-gp-border pt-6">
+              <div>
+                <div class="font-display text-2xl sm:text-3xl font-semibold text-gp-blue" data-countup="95.48" data-decimals="2" data-suffix="%">95.48%</div>
+                <div class="text-xs text-gp-subtle mt-1">Peak CNN Accuracy (Malaria Detection)</div>
+              </div>
+              <div>
+                <div class="font-display text-2xl sm:text-3xl font-semibold text-gp-green" data-countup="4" data-decimals="0" data-suffix=" Agents">4 Agents</div>
+                <div class="text-xs text-gp-subtle mt-1">LangGraph Clinical Workflow (VenoScan)</div>
+              </div>
+              <div>
+                <div class="font-display text-2xl sm:text-3xl font-semibold text-gp-yellow" data-countup="8.47" data-decimals="2" data-suffix>8.47</div>
+                <div class="text-xs text-gp-subtle mt-1">B.Tech AI &amp; DS CGPA (2027 Batch)</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Animated 4-color Divider Transitioning Dark -> Light -->
+      <div class="spectrum-line" aria-hidden="true"></div>
+
+      <!-- LOWER LIGHT HALF: Skills, Projects, Education, Certifications, Contact -->
+      <div class="bg-gl-bg text-gl-text">
+        <div class="w-full px-6 sm:px-10 lg:px-14 pt-14 pb-20">
+          <!-- 02. Skills & Technologies -->
+          <section id="skills" class="mb-14 scroll-mt-20">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="font-display text-2xl font-medium text-gl-text">Skills</h2>
+              <span class="font-mono text-xs text-gl-green">02 / CAPABILITIES</span>
+            </div>
+
+            <div class="space-y-6 border-t border-gl-border pt-6">
+              <div>
+                <h3 class="font-mono text-xs uppercase tracking-wider text-gl-blue mb-3">Languages &amp; Core CS</h3>
+                <div class="flex flex-wrap gap-2.5">
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-blue hover:text-gl-blue">Python</span>
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-blue hover:text-gl-blue">Java</span>
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-blue hover:text-gl-blue">SQL</span>
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-blue hover:text-gl-blue">Data Structures &amp; Algorithms</span>
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-blue hover:text-gl-blue">Object-Oriented Programming</span>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="font-mono text-xs uppercase tracking-wider text-gl-green mb-3">Machine Learning &amp; Computer Vision</h3>
+                <div class="flex flex-wrap gap-2.5">
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-green hover:text-gl-green">TensorFlow</span>
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-green hover:text-gl-green">OpenCV</span>
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-green hover:text-gl-green">scikit-learn</span>
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-green hover:text-gl-green">Pandas</span>
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-green hover:text-gl-green">NumPy</span>
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-green hover:text-gl-green">CNN &amp; MobileNetV2</span>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="font-mono text-xs uppercase tracking-wider text-gl-yellow mb-3">GenAI, Agents &amp; Tools</h3>
+                <div class="flex flex-wrap gap-2.5">
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-yellow hover:text-gl-yellow">LangChain</span>
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-yellow hover:text-gl-yellow">LangGraph</span>
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-yellow hover:text-gl-yellow">ChromaDB RAG</span>
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-yellow hover:text-gl-yellow">Ollama (LLaVA + Llama3)</span>
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-yellow hover:text-gl-yellow">Streamlit</span>
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-yellow hover:text-gl-yellow">MySQL</span>
+                  <span class="skill-chip px-4 py-1.5 rounded-full border border-gl-border bg-gl-surface text-sm text-gl-text hover:border-gl-yellow hover:text-gl-yellow">Git</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 03. Projects -->
+          <section id="projects" class="mb-14 scroll-mt-20">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="font-display text-2xl font-medium text-gl-text">Projects</h2>
+              <span class="font-mono text-xs text-gl-yellow">03 / WORK</span>
+            </div>
+
+            <div class="divide-y divide-gl-border border-t border-b border-gl-border">
+              <!-- Project 1 -->
+              <article class="py-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <span class="font-mono text-xs text-gl-blue uppercase tracking-wider">Computer Vision · Healthcare</span>
+                    <h3 class="font-display text-xl sm:text-2xl font-medium text-gl-text mt-1">
+                      Malaria Disease Detection Using Deep Learning
+                    </h3>
+                  </div>
+
+                  <div class="inline-flex items-center rounded-full border border-gl-border bg-gl-surface p-0.5 self-start sm:self-center shrink-0">
+                    <button type="button" onclick="toggleProject(&#39;malaria&#39;, &#39;summary&#39;)" id="pbtn-malaria-summary" class="px-3.5 py-1 rounded-full text-xs font-medium bg-gl-bg text-gl-blue shadow-sm transition-colors">
+                      Overview
+                    </button>
+                    <button type="button" onclick="toggleProject(&#39;malaria&#39;, &#39;detail&#39;)" id="pbtn-malaria-detail" class="px-3.5 py-1 rounded-full text-xs font-medium text-gl-muted hover:text-gl-text transition-colors">
+                      Pipeline
+                    </button>
+                  </div>
+                </div>
+
+                <div id="pview-malaria-summary" class="fade-in mt-4">
+                  <p class="text-sm sm:text-base text-gl-muted leading-relaxed max-w-4xl">
+                    Built a dual-backbone blood smear diagnostic web app comparing a custom Convolutional Neural Network (95.48% accuracy) and MobileNetV2 (94.58% accuracy) inside a Streamlit interface, preceded by a gatekeeper model to filter invalid inputs.
+                  </p>
+                </div>
+
+                <div id="pview-malaria-detail" class="hidden step-reveal mt-5 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-gl-border/70 pt-5">
+                  <div>
+                    <div class="font-mono text-xs text-gl-blue uppercase tracking-wider">1. Gatekeeper</div>
+                    <p class="text-sm text-gl-muted mt-1">Validates blood smear cell imagery before running inference.</p>
+                  </div>
+                  <div>
+                    <div class="font-mono text-xs text-gl-green uppercase tracking-wider">2. Dual Models</div>
+                    <p class="text-sm text-gl-muted mt-1">Custom CNN (95.48%) and MobileNetV2 (94.58%) comparison.</p>
+                  </div>
+                  <div>
+                    <div class="font-mono text-xs text-gl-yellow uppercase tracking-wider">3. Streamlit UI</div>
+                    <p class="text-sm text-gl-muted mt-1">Real-time classification readout with confidence scores.</p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Project 2 -->
+              <article class="py-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <span class="font-mono text-xs text-gl-green uppercase tracking-wider">Multi-Agent RAG · Local LLMs</span>
+                    <h3 class="font-display text-xl sm:text-2xl font-medium text-gl-text mt-1">
+                      VenoScan Multi-Model Agent System
+                    </h3>
+                  </div>
+
+                  <div class="inline-flex items-center rounded-full border border-gl-border bg-gl-surface p-0.5 self-start sm:self-center shrink-0">
+                    <button type="button" onclick="toggleProject(&#39;venoscan&#39;, &#39;summary&#39;)" id="pbtn-venoscan-summary" class="px-3.5 py-1 rounded-full text-xs font-medium bg-gl-bg text-gl-blue shadow-sm transition-colors">
+                      Overview
+                    </button>
+                    <button type="button" onclick="toggleProject(&#39;venoscan&#39;, &#39;detail&#39;)" id="pbtn-venoscan-detail" class="px-3.5 py-1 rounded-full text-xs font-medium text-gl-muted hover:text-gl-text transition-colors">
+                      4 Agents
+                    </button>
+                  </div>
+                </div>
+
+                <div id="pview-venoscan-summary" class="fade-in mt-4">
+                  <p class="text-sm sm:text-base text-gl-muted leading-relaxed max-w-4xl">
+                    Orchestrated four specialized LangGraph agents for CEAP venous disease assessment, grounded by ChromaDB clinical guideline retrieval and powered locally by LLaVA and Llama3 via Ollama.
+                  </p>
+                </div>
+
+                <div id="pview-venoscan-detail" class="hidden step-reveal mt-5 grid grid-cols-1 sm:grid-cols-4 gap-5 border-t border-gl-border/70 pt-5">
+                  <div>
+                    <div class="font-mono text-xs text-gl-blue uppercase tracking-wider">Agent 01</div>
+                    <p class="text-sm text-gl-muted mt-1">LLaVA visual triage of clinical leg imagery.</p>
+                  </div>
+                  <div>
+                    <div class="font-mono text-xs text-gl-green uppercase tracking-wider">Agent 02</div>
+                    <p class="text-sm text-gl-muted mt-1">ChromaDB RAG retrieval of CEAP guidelines.</p>
+                  </div>
+                  <div>
+                    <div class="font-mono text-xs text-gl-yellow uppercase tracking-wider">Agent 03</div>
+                    <p class="text-sm text-gl-muted mt-1">Llama3 diagnostic reasoning &amp; staging.</p>
+                  </div>
+                  <div>
+                    <div class="font-mono text-xs text-gl-red uppercase tracking-wider">Agent 04</div>
+                    <p class="text-sm text-gl-muted mt-1">Structured clinician summary output.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 04. Education -->
+          <section id="education" class="reveal-section mb-14 scroll-mt-20">
+            <div class="flex items-center justify-between mb-5">
+              <h2 class="font-display text-2xl font-medium text-gl-text">Education</h2>
+              <span class="font-mono text-xs text-gl-blue">04 / ACADEMICS</span>
+            </div>
+            <div class="divide-y divide-gl-border border-t border-b border-gl-border">
+              <div class="row-anim py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-base sm:text-lg font-medium text-gl-text">
+                    B.Tech. in Artificial Intelligence and Data Science
+                  </h3>
+                  <p class="text-sm text-gl-muted mt-1">Agni College of Technology · Chennai, India</p>
+                </div>
+                <div class="font-mono text-xs text-gl-blue sm:text-right shrink-0">
+                  <div>CGPA 8.47</div>
+                  <div class="text-gl-muted mt-0.5">Expected June 2027</div>
+                </div>
+              </div>
+
+              <div class="row-anim py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-base font-medium text-gl-text">
+                    Class XII (Computer Science)
+                  </h3>
+                  <p class="text-sm text-gl-muted mt-1">Don Bosco Mat. Hr. Sec. School</p>
+                </div>
+                <div class="font-mono text-xs text-gl-green sm:text-right shrink-0">
+                  <div>85.83%</div>
+                  <div class="text-gl-muted mt-0.5">March 2023</div>
+                </div>
+              </div>
+
+              <div class="row-anim py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-base font-medium text-gl-text">
+                    Class X (General)
+                  </h3>
+                  <p class="text-sm text-gl-muted mt-1">St. Joseph of Annecy Matriculation School</p>
+                </div>
+                <div class="font-mono text-xs text-gl-muted sm:text-right shrink-0">
+                  <div>Passed (COVID-19 Batch)</div>
+                  <div class="mt-0.5">March 2021</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 05. Certifications -->
+          <section id="certifications" class="reveal-section mb-14 scroll-mt-20">
+            <div class="flex items-center justify-between mb-5">
+              <h2 class="font-display text-2xl font-medium text-gl-text">Certifications</h2>
+              <span class="font-mono text-xs text-gl-red">05 / CREDENTIALS</span>
+            </div>
+            <div class="divide-y divide-gl-border border-t border-b border-gl-border">
+              <div class="row-anim py-3.5 flex items-center justify-between gap-4">
+                <span class="text-sm sm:text-base text-gl-text">Google Cloud GenAI APAC Cohort 3</span>
+                <span class="font-mono text-xs text-gl-green shrink-0">2026</span>
+              </div>
+              <div class="row-anim py-3.5 flex items-center justify-between gap-4">
+                <span class="text-sm sm:text-base text-gl-text">CII &amp; HP Centre for AI Certification</span>
+                <span class="font-mono text-xs text-gl-blue shrink-0">2026</span>
+              </div>
+              <div class="row-anim py-3.5 flex items-center justify-between gap-4">
+                <span class="text-sm sm:text-base text-gl-muted">Google Cloud Responsible AI</span>
+                <span class="font-mono text-xs text-gl-muted shrink-0">Feb 2024</span>
+              </div>
+              <div class="row-anim py-3.5 flex items-center justify-between gap-4">
+                <span class="text-sm sm:text-base text-gl-muted">Python &amp; SQL — SkillRack</span>
+                <span class="font-mono text-xs text-gl-muted shrink-0">Sep 2024</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 06. Contact -->
+          <section id="contact" class="reveal-section scroll-mt-20 pt-4">
+            <div class="spectrum-line mb-10" aria-hidden="true"></div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div>
+                <h2 class="font-display text-2xl font-medium text-gl-text">Get in touch</h2>
+                <p class="text-sm text-gl-muted mt-1">Open to AI Developer internships, research collaborations, and 2027 graduate roles.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <a href="mailto:irfanahemed.sk@outlook.com" class="px-5 py-2.5 rounded-full bg-gl-blue text-gl-bg text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity">
+                  irfanahemed.sk@outlook.com
+                </a>
+                <a href="tel:+918148946766" class="px-5 py-2.5 rounded-full border border-gl-border text-xs sm:text-sm font-medium text-gl-text hover:bg-gl-surface transition-colors">
+                  +91 8148946766
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleProject(project, mode) {
+      const sum = document.getElementById('pview-' + project + '-summary');
+      const det = document.getElementById('pview-' + project + '-detail');
+      const btnSum = document.getElementById('pbtn-' + project + '-summary');
+      const btnDet = document.getElementById('pbtn-' + project + '-detail');
+
+      if (mode === 'summary') {
+        sum.classList.remove('hidden');
+        det.classList.add('hidden');
+        btnSum.classList.add('bg-gl-bg', 'text-gl-blue', 'shadow-sm');
+        btnSum.classList.remove('text-gl-muted');
+        btnDet.classList.remove('bg-gl-bg', 'text-gl-blue', 'shadow-sm');
+        btnDet.classList.add('text-gl-muted');
+      } else {
+        det.classList.remove('hidden');
+        sum.classList.add('hidden');
+        btnDet.classList.add('bg-gl-bg', 'text-gl-blue', 'shadow-sm');
+        btnDet.classList.remove('text-gl-muted');
+        btnSum.classList.remove('bg-gl-bg', 'text-gl-blue', 'shadow-sm');
+        btnSum.classList.add('text-gl-muted');
+      }
+    }
+
+    (function initAnimations() {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Top 4-color Google scroll progress bar
+      const progressEl = document.getElementById('scroll-progress');
+      function updateProgress() {
+        if (!progressEl) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        progressEl.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // 2. Active nav-link underline on scroll
+      const navLinks = Array.from(document.querySelectorAll('.nav-link[data-section]'));
+      const trackedSections = navLinks
+        .map((link) => document.getElementById(link.getAttribute('data-section')))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && trackedSections.length) {
+        const navObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = entry.target.id;
+                navLinks.forEach((link) => {
+                  link.classList.toggle('is-active', link.getAttribute('data-section') === id);
+                });
+              }
+            });
+          },
+          { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+        );
+        trackedSections.forEach((sec) => navObserver.observe(sec));
+      }
+
+      // 3. Rotating focus tagline with typewriter effect
+      const focusEl = document.getElementById('hero-focus');
+      const phrases = [
+        'Computer Vision & Clinical AI',
+        'LangGraph Multi-Agent Systems',
+        'ChromaDB RAG & Local LLMs'
+      ];
+      if (focusEl && !reducedMotion) {
+        let phraseIdx = 0;
+        let charIdx = phrases[0].length;
+        let deleting = true;
+
+        function tickFocus() {
+          const current = phrases[phraseIdx];
+          if (deleting) {
+            charIdx--;
+            focusEl.textContent = current.slice(0, charIdx);
+            if (charIdx <= 0) {
+              deleting = false;
+              phraseIdx = (phraseIdx + 1) % phrases.length;
+              setTimeout(tickFocus, 280);
+              return;
+            }
+            setTimeout(tickFocus, 28);
+          } else {
+            charIdx++;
+            focusEl.textContent = current.slice(0, charIdx);
+            if (charIdx >= current.length) {
+              deleting = true;
+              setTimeout(tickFocus, 2200);
+              return;
+            }
+            setTimeout(tickFocus, 45);
+          }
+        }
+        setTimeout(tickFocus, 2400);
+      }
+
+      // 4. Metric count-up on #about stats
+      const countEls = Array.from(document.querySelectorAll('[data-countup]'));
+      let counted = false;
+      function runCountUp() {
+        if (counted || reducedMotion) return;
+        counted = true;
+        const duration = 700;
+        const start = performance.now();
+
+        function frame(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          countEls.forEach((el) => {
+            const target = parseFloat(el.getAttribute('data-countup'));
+            const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+            const suffix = el.getAttribute('data-suffix') || '';
+            const val = target * (0.4 + 0.6 * eased);
+            el.textContent = (decimals > 0 ? val.toFixed(decimals) : Math.round(val)) + suffix;
+          });
+          if (t < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            countEls.forEach((el) => {
+              const target = parseFloat(el.getAttribute('data-countup'));
+              const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+              const suffix = el.getAttribute('data-suffix') || '';
+              el.textContent = (decimals > 0 ? target.toFixed(decimals) : String(target)) + suffix;
+            });
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      const aboutEl = document.getElementById('about');
+      if (aboutEl && 'IntersectionObserver' in window && !reducedMotion) {
+        const countObserver = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              runCountUp();
+              countObserver.disconnect();
+            }
+          },
+          { threshold: 0.25 }
+        );
+        countObserver.observe(aboutEl);
+      }
+
+      // 5. Gentle scroll-reveal for lower sections
+      const revealEls = Array.from(document.querySelectorAll('.reveal-section'));
+      if ('IntersectionObserver' in window && revealEls.length && !reducedMotion) {
+        revealEls.forEach((el) => el.classList.add('is-pending'));
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.remove('is-pending');
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      }
+    })();
+  </script>
+
+
+</body></html>

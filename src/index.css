@@ -1,0 +1,346 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-gp-bg: #131314;
+  --color-gp-surface: #1E1F20;
+  --color-gp-border: #2D2F31;
+  --color-gp-text: #E3E3E3;
+  --color-gp-muted: #C4C7C5;
+  --color-gp-subtle: #9AA0A6;
+  --color-gp-blue: #8AB4F8;
+  --color-gp-green: #81C995;
+  --color-gp-yellow: #FDD663;
+  --color-gp-red: #F28B82;
+
+  --color-gl-bg: #FFFFFF;
+  --color-gl-surface: #F8F9FA;
+  --color-gl-border: #DADCE0;
+  --color-gl-text: #202124;
+  --color-gl-muted: #5F6368;
+  --color-gl-blue: #1A73E8;
+  --color-gl-green: #137333;
+  --color-gl-yellow: #B06000;
+  --color-gl-red: #C5221F;
+
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+}
+
+@keyframes spinSpectrum {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spectrumFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0.92;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes dotWave {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  40% {
+    transform: translateY(-3px) scale(1.18);
+  }
+}
+
+@keyframes blinkCursor {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes stepPop {
+  from {
+    opacity: 0.85;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body {
+  background-color: #131314;
+  color: #E3E3E3;
+}
+
+/* Animated 4-dot Google mark */
+.g-dot {
+  animation: dotWave 2.6s ease-in-out infinite;
+}
+.g-dot-1 {
+  animation-delay: 0s;
+}
+.g-dot-2 {
+  animation-delay: 0.15s;
+}
+.g-dot-3 {
+  animation-delay: 0.3s;
+}
+.g-dot-4 {
+  animation-delay: 0.45s;
+}
+
+/* Animated 4-color Google ring around larger circular portrait */
+.google-ring {
+  position: relative;
+  border-radius: 9999px;
+  padding: 4px;
+  animation: floatGentle 6s ease-in-out infinite;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.google-ring:hover {
+  transform: scale(1.03);
+}
+
+.google-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  padding: 3px;
+  background: conic-gradient(
+    from 0deg,
+    #4285F4 0deg 90deg,
+    #34A853 90deg 180deg,
+    #FBBC04 180deg 270deg,
+    #EA4335 270deg 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spinSpectrum 8s linear infinite;
+  pointer-events: none;
+}
+
+.google-ring:hover::before {
+  animation-duration: 3s;
+}
+
+/* Animated Google spectrum hairline divider */
+.spectrum-line {
+  height: 1.5px;
+  width: 100%;
+  background: linear-gradient(90deg, #2D2F31 0%, #4285F4 25%, #34A853 50%, #FBBC04 75%, #EA4335 90%, #2D2F31 100%);
+  background-size: 200% 100%;
+  animation: spectrumFlow 7s ease-in-out infinite;
+}
+
+/* Animated outline pill */
+.anim-pill {
+  position: relative;
+  border-radius: 9999px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.anim-pill:hover {
+  transform: translateY(-1px);
+}
+
+.anim-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  padding: 1px;
+  background: linear-gradient(90deg, #4285F4, #34A853, #FBBC04, #EA4335, #4285F4);
+  background-size: 250% 100%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spectrumFlow 6s linear infinite;
+  pointer-events: none;
+}
+
+/* Staggered hero entrance */
+.hero-enter-1 {
+  animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-enter-2 {
+  animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+.hero-enter-3 {
+  animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+.hero-enter-4 {
+  animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+/* Interactive skill chip hover lift */
+.skill-chip {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.skill-chip:hover {
+  transform: translateY(-2px);
+  background-color: #FFFFFF;
+}
+
+/* Subtle animated left accent bar on list rows */
+.row-anim {
+  position: relative;
+  transition: padding-left 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.row-anim::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16%;
+  bottom: 16%;
+  width: 2.5px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #4285F4, #34A853);
+  transform: scaleY(0);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.row-anim:hover {
+  padding-left: 14px;
+}
+
+.row-anim:hover::before {
+  transform: scaleY(1);
+}
+
+.fade-in {
+  animation: fadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Top 4-color Google scroll progress bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 50;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #4285F4 0%, #34A853 33%, #FBBC04 66%, #EA4335 100%);
+  pointer-events: none;
+  transition: transform 0.08s linear;
+}
+
+/* Animated nav link underline */
+.nav-link {
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-link.is-active {
+  color: #E3E3E3;
+}
+
+/* Blinking cursor for rotating focus tagline */
+.cursor-blink {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background-color: #8AB4F8;
+  animation: blinkCursor 1s steps(1, end) infinite;
+}
+
+/* Staggered step reveal for toggled project details */
+.step-reveal > div {
+  animation: stepPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.step-reveal > div:nth-child(1) {
+  animation-delay: 0.02s;
+}
+.step-reveal > div:nth-child(2) {
+  animation-delay: 0.09s;
+}
+.step-reveal > div:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.step-reveal > div:nth-child(4) {
+  animation-delay: 0.23s;
+}
+
+/* Gentle scroll-reveal for lower sections (safe opacity floor for captures) */
+.reveal-section {
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-pending {
+  opacity: 1;
+  transform: translateY(12px);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .cursor-blink {
+    animation: none !important;
+    opacity: 1;
+  }
+}
