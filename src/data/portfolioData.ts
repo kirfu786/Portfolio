@@ -64,7 +64,7 @@ export const PROFILE = {
   initials: 'IA',
   roleLine: 'AI & Data Science Developer · Chennai, India',
   summary:
-    'Final-year B.Tech AI & Data Science student at Agni College of Technology (2027 Batch · CGPA 8.47) building clinical computer vision models and multi-agent RAG systems.',
+    'Final-year B.Tech AI & Data Science student at Agni College of Technology (2023–2027 Batch · CGPA 8.47) building clinical computer vision models and multi-agent RAG systems.',
   about:
     'I design and engineer practical AI applications from dataset preprocessing and model benchmarking to local multi-agent orchestration. My work focuses on high-accuracy medical image classification with TensorFlow and OpenCV, as well as privacy-preserving retrieval-augmented generation using LangGraph, ChromaDB, and Ollama.',
   email: 'irfanahemed.sk@outlook.com',
